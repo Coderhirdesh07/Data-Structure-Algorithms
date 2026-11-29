@@ -358,5 +358,91 @@ public class LiveSessionCode {
             }
         }
 
+    //
+//    class Pair{
+//        int first; // for sunny
+//        int second; // for aubray
+//    }
+//    public class MyClass {
+//        public static void main(String args[]) {
+//            Scanner sc = new Scanner(System.in);
+//            int n = sc.nextInt();
+//            int[] a = new int[n];
+//            int[] b = new int[n];
+//            for(int i=0;i<n;i++){
+//                a[i] = sc.nextInt();
+//            }
+//            for(int i=0;i<n;i++){
+//                b[i] = sc.nextInt();
+//            }
+//
+//
+//            Pair[] dp1 = new Pair[n]; // when sunny is on left
+//            Pair[] dp2 = new Pair[n]; // when aubrey is on left
+//            if(a[n-1]>=b[n-1]){
+//                dp1[n-1].first = a[n-1];
+//                dp1[n-1].second = b[n-1];
+//                dp2[n-1].first = b[n-1];
+//                dp2[n-1].second = a[n-1];
+//            }
+//            else{
+//                dp1[n-1].first = 0;
+//                dp1[n-1].second = 0;
+//                dp2[n-1].first =0;
+//                dp2[n-1].second=0;
+//            }
+//
+//
+//            for(int i=n-2;i>=0;i--){
+//                int s1 = a[i] + dp1[i+1].first;
+//                int a1 = b[i] + dp1[i+1].second;
+//
+//                int s2 = 0 + dp2[i+1].first;
+//                int a2 = 0 + dp2[i+1].second;
+//
+//                int d1 = s1-a1;
+//                int d2 = s2-a2;
+//
+//                if(d1>=d2){
+//                    dp1[i].first=s1;
+//                    dp2[i].second=a1;
+//                }
+//                else{
+//                    dp1[i].first=s2;
+//                    dp2[i].second=a2;
+//                }
+//
+//                s1 = b[i] + dp2[i+1].first;
+//                a1 = a[i] + dp2[i+1].second;
+//                s2 = 0 + dp1[i+1].first;
+//                a2 = 0 + dp1[i+1].second;
+//                d1 = s1 - a1;
+//                d2 = s2-a2;
+//                if(d1>=d2){
+//                    dp2[i].first = a1;
+//                    dp2[i].second=s1;
+//                }
+//                else{
+//                    dp2[i].first = a2;
+//                    dp2[i].second = s2;
+//                }
+//
+//            }
+//
+//
+//
+//            if(dp1[i].first > dp1[i].second){
+//                System.out.println("Sunny");
+//            }
+//            else if(dp1[i].first < dp1[i].second){
+//                System.out.println("Aubrey");
+//            }
+//            else{
+//                System.out.println("Draw");
+//            }
+//
+//        }
+//    }
 
-    }
+
+}
