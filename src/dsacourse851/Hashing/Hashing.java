@@ -362,7 +362,7 @@ public class Hashing {
     }
 
 
-    public static int question_24_optimise(int[] arr){
+    public static int question_34_optimise(int[] arr){
         HashMap<Integer,Integer> m1 = new HashMap<>();
 
         int trips = 0;
@@ -416,8 +416,41 @@ public class Hashing {
         return maxSum;
     }
 
+    public static int question_35_brute(int[] arr,int n,int x,int y){
+        int count = 0;
+        for(int i=0;i<n;i++){
+            int count_x=0;
+            int count_y=0;
+            for(int j=i;j<n;j++){
+                if(arr[i]==x) count_x++;
+                if(arr[i]==y) count_y++;
 
+                if(count_x == count_y){
+                    count++;
+                }
+            }
+        }
+        return count;
+    }
 
+    public static int question_35_optimise(int[] arr,int n,int x,int y){
+        for(int i=0;i<n;i++){
+            if(arr[i] == x) arr[i] = -1;
+            if(arr[i] == y) arr[i] = 1;
+        }
 
+        HashMap<Integer,Integer> m1 = new HashMap<>();
+        int sum = 0;
 
+        int count = 0;
+        for(int i=0;i<n;i++){
+            sum+=arr[i];
+            if(m1.containsKey(sum-0)){
+                count+=m1.get(sum);
+            }
+            m1.put(sum,m1.getOrDefault(sum,0)+1);
+
+        }
+        return count;
+    }
 }
