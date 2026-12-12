@@ -5,8 +5,11 @@ public class BinarySearch {
         //A = [1,2,2,2,2,3,4,5,6,7] , X= 2
 //        int[] a = {1,2,2,2,2,3,4,5,6,7};
         int[] a = {3,3,3};
+        int[] compo = {2,2,3,2};
+        int[] cost = {2,3,1,1};
+        int[] stock = {3,2,1,2};
         int x =5;
-        int res = question_20(a,2);
+        int res = question_21(compo,cost,stock,30);
         System.out.println(res);
 
     }
@@ -175,8 +178,32 @@ public class BinarySearch {
         int val = mid*k;
         return (val <=sum);
     }
-//    public static int question_21(int[] composition,int[] cost,int[] stock,int budget){
-//
-//    }
+    public static int question_21(int[] composition,int[] cost,int[] stock,int budget){
+
+        int low = 1;
+        int high = budget;
+        int ans = low;
+        while(low<=high){
+            int mid = (low + high)/2;
+            if(isPossible_21(mid,composition,cost,stock,budget)){
+                ans = mid;
+                low = mid + 1;
+            }
+            else high = mid - 1;
+        }
+        return ans;
+    }
+    public static boolean isPossible_21(int toProduce,int[] composition,int[] cost,int[] stock,int budget){
+        int n = composition.length;
+        int total = 0;
+        for(int i=0;i<n;i++){
+            int toHave = composition[i]*toProduce;
+            int diff = toHave - stock[i];
+            if(diff>0){
+                total+=diff*cost[i];
+            }
+        }
+        return total<=budget;
+    }
 
 }
