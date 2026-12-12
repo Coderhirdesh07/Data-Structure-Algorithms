@@ -12,8 +12,10 @@ public class TwoPointers {
 //            arr[i] = sc.nextInt();
 //        }
         int[] input = {3,2,4,5,2,6,7,8,9,10};
-        int res = question_11_optimise(input,input.length);
-        System.out.println(res);
+        boolean res = question_14("gg","ik");
+        if(res) System.out.println("Yes");
+        else System.out.println("No");
+//        System.out.println(res);
     }
     // count no of subarray whose sum is <=k
     public static int question_5_brute(int[] arr,int n,int k){
@@ -117,6 +119,26 @@ public class TwoPointers {
 //
 //        }
 //    }
+
+//    public static int question_8(int[] arr,int n){
+//        int i = 0;
+//        int j = n-1; // 4
+//        boolean rev = false;
+//        int first_score = 0; // 0 2 4
+//        int second_score = 0; // 1 3
+//
+//        for(int l=0;l<n;l++){
+//            while(i<=j){
+//                if(rev==false){
+//
+//
+//                }
+//                else{
+//
+//                }
+//            }
+//        }
+//    }
     public static int question_11_brute(int[] arr,int n){
         int maxi = Integer.MIN_VALUE;
 
@@ -162,6 +184,33 @@ public class TwoPointers {
             }
         }
         return maxi;
+    }
+
+
+    public static boolean question_14(String a,String b){
+        int n = a.length();
+        int m = b.length();
+
+        int i = 0 ;
+        int j = 0;
+
+        int count = 0;
+
+        while(i<n && j<m){
+            char f = a.charAt(i);
+            char s = b.charAt(j);
+            if(f==s){
+                count++;
+                i++;
+                j++;
+            }
+            else{
+                i++;
+            }
+        }
+        if(count>=m-1) return true;
+        return false;
+
     }
 
 }
