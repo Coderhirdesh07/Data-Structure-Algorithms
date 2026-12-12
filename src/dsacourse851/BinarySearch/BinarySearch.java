@@ -4,9 +4,9 @@ public class BinarySearch {
     public static void main(String[] args) {
         //A = [1,2,2,2,2,3,4,5,6,7] , X= 2
 //        int[] a = {1,2,2,2,2,3,4,5,6,7};
-        int[] a = {2,3,4,5};
+        int[] a = {3,3,3};
         int x =5;
-        int res = question_12(a,x,a.length);
+        int res = question_20(a,2);
         System.out.println(res);
 
     }
@@ -148,4 +148,35 @@ public class BinarySearch {
         }
         return count<=days;
     }
+    public static int question_20(int[] arr,int k){
+        int n = arr.length;
+
+        int low = 1;
+        int sum = 0;
+        for(int x:arr){
+            sum+=x;
+        }
+        int high = sum;
+        int ans = high;
+
+        while(low<=high){
+            int mid = (low + high)/2;
+            if(isPossible_20(arr,mid,k,n,sum)){
+                ans = mid;
+                low = mid+1;
+            }
+            else{
+                high=mid-1;
+            }
+        }
+        return ans;
+    }
+    public static boolean isPossible_20(int[] arr,int mid,int k,int n,int sum){
+        int val = mid*k;
+        return (val <=sum);
+    }
+//    public static int question_21(int[] composition,int[] cost,int[] stock,int budget){
+//
+//    }
+
 }
