@@ -4,12 +4,12 @@ public class BinarySearch {
     public static void main(String[] args) {
         //A = [1,2,2,2,2,3,4,5,6,7] , X= 2
 //        int[] a = {1,2,2,2,2,3,4,5,6,7};
-        int[] a = {3,3,3};
+        int[] a = {5,3,20,16,18,1,10,10,9,8};
         int[] compo = {2,2,3,2};
         int[] cost = {2,3,1,1};
         int[] stock = {3,2,1,2};
         int x =5;
-        int res = question_21(compo,cost,stock,30);
+        int res = question_23(a,a.length,3);
         System.out.println(res);
 
     }
@@ -205,5 +205,77 @@ public class BinarySearch {
         }
         return total<=budget;
     }
+    public static int question_22(int[] arr,int n,int maxmoves){
+
+        int low = 0;
+        int high = -1;
+
+        for(int x:arr){
+            high = Math.max(high,x);
+        }
+        int ans = high;
+        while (low<=high){
+            int mid = (low + high)/2;
+            if(isPossible_22(mid,arr,n,maxmoves)){
+                ans = mid;
+                high = mid-1;
+            }
+            else low = mid+1;
+        }
+        return ans;
+    }
+    public static boolean isPossible_22(int toReduce,int[] arr,int n,int maxmoves){
+        int count = 0;
+        for(int i=0;i<n;i++){
+            if(toReduce>arr[i]) count++;
+            else {
+                count+=arr[i]/toReduce;
+                if(arr[i]%toReduce==0) count+=0;
+                else count++;
+            }
+        }
+        return count<=maxmoves;
+    }
+    public static int question_23(int[] arr,int n,int m){
+        int low = Integer.MAX_VALUE;
+        int sum = 0;
+        for(int x:arr){
+            sum+=x;
+            low= Math.min(low,x);
+        }
+        int high = sum;
+        int ans = high;
+
+        while(low<=high){
+            int mid = (low + high)/2;
+            if(isPossible_23(mid,arr,n,m)){
+                ans = mid;
+                high = mid-1;
+            }
+            else low = mid+1;
+        }
+        return ans;
+
+    }
+    public static boolean isPossible_23(int mid,int[] arr,int n,int m){
+        int count = 1;
+        int total = 0;
+        for(int x:arr){
+            total+=x;
+            if(total>mid){
+                count++;
+                total = x;
+            }
+        }
+        return count<=m;
+    }
+//    public static int question_25(int[] arr,int n){
+//        int low =
+//
+//
+//    }
+//    public static boolean isPossible_25(int mid,int[] arr,int n){
+//
+//    }
 
 }
