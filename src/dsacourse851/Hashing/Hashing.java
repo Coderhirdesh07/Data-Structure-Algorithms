@@ -360,6 +360,61 @@ public class Hashing {
 
         return count;
     }
+    public static int question_18_brute(int[] arr,int n){
+        int[] pmax = new int[n];
+        pmax[0] = arr[0];
+        for(int i=1;i<n;i++){
+            pmax[i] = Math.max(pmax[i-1]+arr[i],arr[i]);
+        }
+        int[] smax = new int[n];
+        smax[n-1] = arr[n-1];
+        for(int i=n-2;i>=0;i--){
+            smax[i] = Math.max(smax[i+1]+arr[i],arr[i]);
+        }
+
+        int answer = 0;
+        for(int i=0;i<n;i++){
+            int left = pmax[i];
+            int right_max = Integer.MIN_VALUE;
+            int right = i+1;
+            while(right<n){
+                right_max = Math.max(right_max,smax[right]);
+                right++;
+            }
+            answer = Math.max(answer,left+right_max);
+        }
+
+
+        return answer;
+    }
+
+    public static int question_18_optimise(int[] arr,int n){
+        int[] pmax = new int[n];
+        pmax[0] = arr[0];
+        for(int i=1;i<n;i++){
+            pmax[i] = Math.max(pmax[i-1]+arr[i],arr[i]);
+        }
+        int[] smax = new int[n];
+        smax[n-1] = arr[n-1];
+        for(int i=n-2;i>=0;i--){
+            smax[i] = Math.max(smax[i+1]+arr[i],arr[i]);
+        }
+        int[] Smax = new int[n];
+        for(int i=n-1;i>=0;i--){
+            Smax[i] = Math.max(Smax[i],smax[i]);
+        }
+
+        int answer = 0;
+        for(int i=0;i<n;i++){
+            int left = pmax[i];
+            int right = i+1;
+            int right_max = Smax[right];
+            answer = Math.max(answer,left+right_max);
+        }
+
+
+        return answer;
+    }
 
 
     public static int question_34_optimise(int[] arr){
