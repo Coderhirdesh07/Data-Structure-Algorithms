@@ -1,5 +1,6 @@
 package dsacourse851.Hashing;
 
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Scanner;
 
@@ -412,8 +413,101 @@ public class Hashing {
             answer = Math.max(answer,left+right_max);
         }
 
+        return answer;
+    }
+
+    public static int question_19(int[] arr,int n,int k){
+        int[] pmax = new int[n];
+        pmax[0] = arr[0];
+        for(int i=1;i<n;i++){
+            pmax[i] = Math.max(pmax[i-1]+arr[i],arr[i]);
+        }
+
+        int sum = 0;
+        for(int i=0;i<k;i++){
+            sum+=arr[i];
+        }
+
+        int[] kmax = new int[n];
+        for(int i=k;i<n;i++){
+            sum+=arr[i];
+            kmax[i] = Math.max(sum,pmax[i-k]+sum);
+            sum-=arr[i-k+1];
+
+        }
+        int answer = Integer.MIN_VALUE;
+        for(int i=0;i<n;i++){
+            kmax[i] = Math.max(kmax[i],answer);
+        }
+        return answer;
+    }
+
+    public static int question_19_optimise(int[] arr,int n,int k){
+        int[] pmax = new int[n];
+        pmax[0] = arr[0];
+        for(int i=1;i<n;i++){
+            pmax[i] = Math.max(pmax[i-1]+arr[i],arr[i]);
+        }
+
+        int sum = 0;
+        for(int i=0;i<k;i++){
+            sum+=arr[i];
+        }
+
+        int[] kmax = new int[n];
+        int answer = Integer.MIN_VALUE;
+        for(int i=k;i<n;i++){
+            sum+=arr[i];
+            int kmaxi = Math.max(sum,pmax[i-k]+sum);
+            answer = Math.max(kmaxi,answer);
+            sum-=arr[i-k+1];
+        }
+
 
         return answer;
+    }
+
+    public static int question_19_follow_up_brute(int[] arr,int n,int k){
+
+        int maxSum = Integer.MIN_VALUE;
+
+        for(int i=0;i<n;i++){
+            int sum = 0;
+            for(int j=i;j<n;j++){
+                sum+=arr[j];
+                int length = j - i + 1;
+                if(length%k == 0){
+                    maxSum = Math.max(maxSum,sum);
+                }
+            }
+        }
+        return maxSum;
+    }
+
+//    public static int question_20(int[] arr,int n){
+//
+//    }
+
+    // leetcode contest problem
+    public static int question_27(String input){
+        int n = input.length();
+        int[] number_of_l = new int[n];
+
+        Arrays.fill(number_of_l,0);
+
+        if(input.charAt(0)=='L') number_of_l[0] = 1;
+
+        int count = 0;
+        for(int i=1;i<n;i++){
+            if(input.charAt(i) == 'C'){
+                count+=number_of_l[i-1];
+            }
+            else{
+                number_of_l[i] = number_of_l[i-1]+1;
+            }
+        }
+        return count;
+
     }
 
 
