@@ -11,7 +11,7 @@ public class Hashing {
 //        int q = sc.nextInt();
 //        int[] queries = new int[q];
 //        int[] arr = new int[n];
-        int[] input = {51,17,71,42};
+        int[] input = {10,-10,-20,10,30};
 
 //        for(int i=0;i<q;i++){
 //            queries[i] = sc.nextInt();
@@ -19,7 +19,7 @@ public class Hashing {
 //        for(int i=0;i<n;i++){
 //            arr[i] = sc.nextInt();
 //        }
-       int ans =  question_22_optimise(input);
+       int ans =  question_45_brute(input,input.length,20);
         System.out.println(ans);
     }
     public static void question_1_brute(int[] arr,int[] queries,int n,int m){
@@ -484,7 +484,8 @@ public class Hashing {
         return maxSum;
     }
 
-//    public static int question_20(int[] arr,int n){
+    // TODO zscaler oa problem
+//    public static int question_20_brute(int[] arr,int n){
 //
 //    }
 
@@ -601,5 +602,45 @@ public class Hashing {
 
         }
         return count;
+    }
+
+    // grow oa problem
+    public static int question_45_brute(int[] arr,int n,int k){
+        int maxi = Integer.MIN_VALUE;
+
+        for(int i=0;i<n;i++){
+            int sum = 0;
+            for(int j=i;j<n;j++){
+                sum+=arr[j];
+                int diff = Math.abs(arr[i] - arr[j]);
+                if(diff == k){
+                    maxi = Math.max(maxi,sum);
+                }
+            }
+        }
+        return maxi;
+    }
+
+    public static int question_45_optimise(int[] arr,int n,int k){
+        HashMap<Integer,Integer> m1 = new HashMap<>();
+        int maxi = Integer.MIN_VALUE;
+
+        m1.put(0,0);
+        int sum = 0;
+        for(int i=0;i<n;i++){
+            sum+=arr[i];
+            // arr[i] - arr[j] = k
+            // arr[i] = k + arr[j]
+            // arr[i] = k - arr[j]
+            if(m1.containsKey(k+arr[i])){
+                maxi = Math.max(maxi,sum);
+            }
+            if(m1.containsKey(k - arr[i])){
+                maxi = Math.max(maxi,sum);
+            }
+            m1.put(sum,i);
+        }
+
+        return maxi;
     }
 }
