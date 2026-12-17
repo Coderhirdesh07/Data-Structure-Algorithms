@@ -566,6 +566,47 @@ public class Hashing {
         return maxSum;
     }
 
+    public static void question_28(int[][] queries,int n){
+        int[] arr = new int[n];
+        int m = queries.length;
+        for(int i=0;i<m;i++){
+            int start  = queries[i][0];
+            int end = queries[i][1];
+            arr[start]+=1;
+            arr[end+1]-=1;
+        }
+    }
+
+    // agoda oa problem
+//    public static int question_29(int[] start,int[] end,int k){
+//
+//    }
+
+    public static int[] question_30(int[][] lamps,int[] points,int max){
+        int[] arr = new int[max+2];
+        int n = lamps.length;
+        for(int i=0;i<n;i++){
+            int start = lamps[i][0];
+            int end = lamps[i][1];
+
+            arr[start]=arr[start]+1;
+            arr[end+1] = arr[end+1]-1;
+        }
+        int[] prefix = new int[max+2];
+        prefix[0] = arr[0];
+        for(int i=0;i<=max+1;i++){
+            prefix[i] += arr[i-1];
+        }
+        int m = points.length;
+        int[] result = new int[m];
+        for(int i=0;i<m;i++){
+            result[i] = prefix[points[i]];
+        }
+        return  result;
+    }
+
+
+
     public static int question_35_brute(int[] arr,int n,int x,int y){
         int count = 0;
         for(int i=0;i<n;i++){
