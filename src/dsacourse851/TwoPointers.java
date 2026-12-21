@@ -11,10 +11,13 @@ public class TwoPointers {
 //        for(int i=0;i<n;i++){
 //            arr[i] = sc.nextInt();
 //        }
-        int[] input = {3,2,4,5,2,6,7,8,9,10};
-        boolean res = question_14("gg","ik");
-        if(res) System.out.println("Yes");
-        else System.out.println("No");
+//        int[] input = {3,2,4,5,2,6,7,8,9,10};
+        int[] input = {2,1,4,3,2,1,1,4};
+//        boolean res = question_14("gg","ik");
+//        if(res) System.out.println("Yes");
+//        else System.out.println("No");
+        int res = question_16(input,2,4);
+        System.out.println(res);
 //        System.out.println(res);
     }
     // count no of subarray whose sum is <=k
@@ -211,6 +214,37 @@ public class TwoPointers {
         if(count>=m-1) return true;
         return false;
 
+    }
+
+
+    // TODO once again wrong answer
+    public static int question_16(int[] arr,int L,int R){
+        // 2 5
+        // 2 3 4 5
+        int n = arr.length;
+        int i = 0;
+        HashMap<Integer,Integer> m1 = new HashMap<>();
+        int min = Integer.MAX_VALUE;
+        int length = R-L+1;
+        for(int j=0;j<n;j++){
+            while(arr[i]<L || arr[i]>R){
+                if(m1.containsKey(arr[i])){
+                    int ans = m1.get(arr[i])-1;
+                    if(ans!=0) m1.put(arr[i],ans);
+                    else m1.remove(arr[i]);
+                }
+                i++;
+            }
+            if(arr[j]>=L && arr[j]<=R){
+                m1.put(arr[j],m1.getOrDefault(arr[j],0)+1);
+                if(m1.size() == length ){
+                    min = Math.min(min,j-i+1);
+                }
+            }
+            else continue;
+
+        }
+        return min;
     }
 
 }

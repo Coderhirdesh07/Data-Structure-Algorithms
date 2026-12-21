@@ -11,7 +11,7 @@ public class Hashing {
 //        int q = sc.nextInt();
 //        int[] queries = new int[q];
 //        int[] arr = new int[n];
-        int[] input = {10,-10,-20,10,30};
+        int[] input = {1,2,3,4,5};
 
 //        for(int i=0;i<q;i++){
 //            queries[i] = sc.nextInt();
@@ -19,7 +19,7 @@ public class Hashing {
 //        for(int i=0;i<n;i++){
 //            arr[i] = sc.nextInt();
 //        }
-       int ans =  question_45_brute(input,input.length,20);
+        int ans =  question_25_brute(input,input.length,3);
         System.out.println(ans);
     }
     public static void question_1_brute(int[] arr,int[] queries,int n,int m){
@@ -488,6 +488,67 @@ public class Hashing {
 //    public static int question_20_brute(int[] arr,int n){
 //
 //    }
+
+    public static int question_24(int[] nums){
+        int n = nums.length;
+        HashMap<Integer,Boolean> m1 = new HashMap<>();
+        for(int x:nums){
+            m1.put(x,true);
+        }
+
+        int answer = Integer.MIN_VALUE;
+
+
+        for(int i=0;i<n;i++){
+            int length = 0;
+            int ref = nums[i];
+            while(m1.containsKey(ref)){
+                length++;
+                ref++;
+            }
+            answer = Math.max(answer,length);
+        }
+        return answer;
+    }
+
+    public static int question_25_brute(int[] nums,int n,int k){
+        int answer = 0;
+        for(int i=0;i<n;i++){
+            int sum = 0;
+            for(int j=i;j<n;j++){
+                sum+=nums[j];
+                int length = j - i +1;
+                if(sum%k == length){
+                    answer++;
+                }
+            }
+        }
+        return answer;
+    }
+
+    public static int question_25_optimise(int[] nums,int n,int k){
+       HashMap<Integer,Integer> m1 = new HashMap<>();
+       int answer = 0;
+       int[] prefix = new int[n];
+
+       prefix[0] = nums[0];
+
+       for(int i=1;i<n;i++){
+           prefix[i] = prefix[i-1] + nums[i];
+       }
+        m1.put(0,1);
+
+       for(int j=0;j<n;j++){
+           int ref = ((prefix[j]%k - j%k + k )%k);
+           if(m1.containsKey(ref)){
+               answer+=m1.get(ref);
+           }
+           m1.put(ref,m1.getOrDefault(ref,0)+1);
+       }
+        if(k==1) return 0;
+
+       return answer;
+    }
 
     // leetcode contest problem
     public static int question_27(String input){
