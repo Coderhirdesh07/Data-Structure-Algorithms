@@ -705,6 +705,56 @@ public class Hashing {
         }
         return count;
     }
+    // hackerrank oa TODO please test it
+    public static String  question_36(String[] arr,int n,int k){
+        int m = 24*60;
+        int[] minutes = new int[m+1];
+
+        for(int i=0;i<n;i++){
+            String[] ref = arr[i].split(" ");
+            int left = convertToMinutes(ref[2]);
+            int right = convertToMinutes(ref[3]);
+            minutes[left]++;
+            minutes[right+1]--;
+        }
+        for(int i=1;i<=m;i++){
+            minutes[i]+=minutes[i-1];
+        }
+
+        int count = 0;
+        int start_point = -1;
+        for(int i=0;i<n;i++){
+            if(minutes[i]!=0){
+                if(count>0){
+                    count=0;
+                    start_point=-1;
+                }
+            }
+            if(minutes[i]==0){
+                count++;
+                if(start_point==-1){
+                    start_point = i;
+                }
+                if(count>=k){
+                    break;
+                }
+            }
+        }
+
+        int hours = start_point/60;
+        int min = start_point%60;
+
+        return "" + hours + ":" + min;
+
+    }
+    public static int convertToMinutes(String time){
+        String[] hour = time.split(":");
+        int hr = Integer.parseInt(hour[0]);
+        int min = Integer.parseInt(hour[1]);
+
+        int total_time = hr*60+min;
+        return total_time;
+    }
 
     // grow oa problem
     public static int question_45_brute(int[] arr,int n,int k){
