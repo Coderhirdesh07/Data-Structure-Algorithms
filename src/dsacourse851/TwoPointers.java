@@ -386,4 +386,21 @@ public class TwoPointers {
 
     }
 
+    public static int question_24_brute(int[] arr,int g,int k){
+        int n = arr.length;
+        int maxLength = Integer.MIN_VALUE;
+
+        for(int i=0;i<n;i++){
+            int count = 0;
+            for(int j=i;j<n;j++){
+                if(arr[j] == g) count++;
+
+                if(g<=k){
+                    maxLength = Math.max(maxLength,j-i+1);
+                }
+            }
+        }
+        return maxLength;
+
+    }
 }
