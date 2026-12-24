@@ -1,5 +1,6 @@
 package dsacourse851;
 
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Scanner;
 
@@ -12,11 +13,12 @@ public class TwoPointers {
 //            arr[i] = sc.nextInt();
 //        }
 //        int[] input = {3,2,4,5,2,6,7,8,9,10};
-        int[] input = {2,1,4,3,2,1,1,4};
+      //   int[] input = {2,1,4,3,2,1,1,4};
+        int[] arr = { 1, 2, 1, 0, 1, 1, 0 };
 //        boolean res = question_14("gg","ik");
 //        if(res) System.out.println("Yes");
 //        else System.out.println("No");
-        int res = question_16(input,2,4);
+        int res = question_19_optimise_google(arr,arr.length,4);
         System.out.println(res);
 //        System.out.println(res);
     }
@@ -216,6 +218,27 @@ public class TwoPointers {
 
     }
 
+    public static boolean question_15_1(int[] a,int[] b){
+        int n = a.length;
+        int m = b.length;
+
+        int i = 0;
+        int count = 0;
+        for(int j=0;j<n;j++){
+            if(a[i] == b[j]){
+                i++;
+                count++;
+            }
+        }
+        if(count>=m) return true;
+
+        return false;
+    }
+
+//    public static boolean question_15_2(int[] a,int[] b){
+//
+//    }
+
 
     // TODO once again wrong answer
     public static int question_16(int[] arr,int L,int R){
@@ -245,6 +268,122 @@ public class TwoPointers {
 
         }
         return min;
+    }
+
+    public static int question_19_brute(int[] arr,int n,int k){
+        int max = Integer.MIN_VALUE;
+        for(int i=0;i<n;i++){
+            int sum = 0;
+            for(int j=i;j<n;j++){
+                sum+=arr[j];
+                if(sum<=k){
+                    max = Math.max(max,j-i+1);
+                }
+            }
+        }
+        return max;
+    }
+    public static int question_19_optimise(int[] arr,int n,int k){
+        int max = Integer.MIN_VALUE;
+        int i = 0;
+        int sum = 0;
+        for(int j=0;j<n;j++){
+            sum+=arr[j];
+            while(sum>=k){
+                sum-=arr[i];
+                i++;
+            }
+            max = Math.max(max,j-i+1);
+        }
+
+        return max;
+    }
+    public static int question_19_brute_google(int[] arr,int n,int k){
+        int max = Integer.MIN_VALUE;
+
+        for(int i=0;i<n;i++){
+            int maxi = Integer.MIN_VALUE;
+            int mini = Integer.MAX_VALUE;
+            for(int j=i;j<n;j++){
+                maxi = Math.max(maxi,arr[j]);
+                mini = Math.min(mini,arr[j]);
+                if(Math.abs(maxi - mini) <= k){
+                    max = Math.max(max,j-i+1);
+                }
+            }
+        }
+        return max;
+    }
+
+    public static int question_19_optimise_google(int[] arr,int n,int k){
+        int maxLength = Integer.MIN_VALUE;
+        Arrays.sort(arr);
+
+        int i = 0;
+        for(int j=0;j<n;j++){
+            while(Math.abs(arr[j] - arr[i]) > k){
+                i++;
+            }
+            maxLength = Math.max(maxLength,j - i +1);
+        }
+
+        return maxLength;
+    }
+    public static int question_21_brute(int[] arr,int n,int k){
+        int count = 0;
+
+        for(int i=0;i<n;i++){
+            int sum = 0;
+            for(int j=i;j<n;j++){
+                sum+=arr[j];
+                if(sum<=k){
+                    count++;
+                }
+            }
+        }
+        return count;
+    }
+
+    public static int question_21_optimise(int[] arr,int n,int k){
+        int count = 0;
+        int sum = 0;
+        int i = 0;
+        for(int j=0;j<n;j++){
+            sum+=arr[j];
+            while(sum>k){
+                sum-=arr[i];
+                i++;
+            }
+            count+=j-i+1;
+        }
+        return count;
+    }
+
+    // hard problem gfg
+    public static  int question_22_optimise(int[] arr, int l, int r) {
+        int n = arr.length;
+
+        int count_1 = helper(arr,n,l-1);
+        int count_2 = helper(arr,n,r);
+
+
+        return count_2-count_1;
+
+    }
+    public static int helper(int[] arr,int n,int target){
+        int i = 0;
+        int sum = 0;
+        int count = 0;
+        for(int j=0;j<n;j++){
+            sum+=arr[j];
+            while(sum>target){
+                sum-=arr[i];
+                i++;
+            }
+            count+=j-i+1;
+        }
+        return count;
+
     }
 
 }
