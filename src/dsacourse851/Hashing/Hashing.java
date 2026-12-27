@@ -2,7 +2,6 @@ package dsacourse851.Hashing;
 
 import java.util.Arrays;
 import java.util.HashMap;
-import java.util.Scanner;
 
 public class Hashing {
     public static void main(String[] args) {
@@ -11,7 +10,7 @@ public class Hashing {
 //        int q = sc.nextInt();
 //        int[] queries = new int[q];
 //        int[] arr = new int[n];
-        int[] input = {1,2,3,4,5};
+        int[] input = {-5,10,-2};
 
 //        for(int i=0;i<q;i++){
 //            queries[i] = sc.nextInt();
@@ -19,7 +18,7 @@ public class Hashing {
 //        for(int i=0;i<n;i++){
 //            arr[i] = sc.nextInt();
 //        }
-        int ans =  question_25_brute(input,input.length,3);
+        int ans =  question_45_optimise(input,input.length,0);
         System.out.println(ans);
     }
     public static void question_1_brute(int[] arr,int[] queries,int n,int m){
@@ -484,7 +483,7 @@ public class Hashing {
         return maxSum;
     }
 
-    // TODO zscaler oa problem
+     // TODO zscaler oa problem
 //    public static int question_20_brute(int[] arr,int n){
 //
 //    }
@@ -603,6 +602,7 @@ public class Hashing {
         }
         return sum;
     }
+
     public static int question_22_optimise(int[] arr){
         int n = arr.length;
         HashMap<Integer,Integer> m1 = new HashMap<>();
@@ -667,7 +667,6 @@ public class Hashing {
     }
 
 
-
     public static int question_35_brute(int[] arr,int n,int x,int y){
         int count = 0;
         for(int i=0;i<n;i++){
@@ -706,6 +705,7 @@ public class Hashing {
         return count;
     }
     // hackerrank oa TODO please test it
+
     public static String  question_36(String[] arr,int n,int k){
         int m = 24*60;
         int[] minutes = new int[m+1];
@@ -747,6 +747,7 @@ public class Hashing {
         return "" + hours + ":" + min;
 
     }
+
     public static int convertToMinutes(String time){
         String[] hour = time.split(":");
         int hr = Integer.parseInt(hour[0]);
@@ -775,22 +776,43 @@ public class Hashing {
 
     public static int question_45_optimise(int[] arr,int n,int k){
         HashMap<Integer,Integer> m1 = new HashMap<>();
-        int maxi = Integer.MIN_VALUE;
+        int[] prefix = new int[n];
+        prefix[0] = arr[0];
+        for(int i=1;i<n;i++){
+            prefix[i] = arr[i] + prefix[i-1];
+        }
 
-        m1.put(0,0);
+        int maxi = Integer.MIN_VALUE;
+        // 10 20 30 40
         int sum = 0;
+
+
         for(int i=0;i<n;i++){
             sum+=arr[i];
+            int val1 = k+arr[i];
+            int val2 = Math.abs(k-arr[i]);
             // arr[i] - arr[j] = k
             // arr[i] = k + arr[j]
             // arr[i] = k - arr[j]
-            if(m1.containsKey(k+arr[i])){
-                maxi = Math.max(maxi,sum);
+            if(m1.containsKey(val1)){
+                int ind = m1.get(val1);
+                int sum_2 = sum;
+                if(ind>0) sum_2 -= prefix[ind-1];
+                maxi = Math.max(maxi,sum_2);
             }
-            if(m1.containsKey(k - arr[i])){
-                maxi = Math.max(maxi,sum);
+           else if(m1.containsKey(val2)){
+                int ind = m1.get(val2);
+                int sum_2 = sum;
+                if(ind>0) sum_2 -= prefix[ind-1];
+                maxi = Math.max(maxi,sum_2);
+
             }
-            m1.put(sum,i);
+            m1.put(arr[i],i);
+        }
+        if(k==0){
+            for(int x:arr){
+                maxi = Math.max(maxi,Math.max(x,0));
+            }
         }
 
         return maxi;

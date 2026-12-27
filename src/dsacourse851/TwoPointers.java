@@ -18,7 +18,9 @@ public class TwoPointers {
 //        boolean res = question_14("gg","ik");
 //        if(res) System.out.println("Yes");
 //        else System.out.println("No");
-        int res = question_19_optimise_google(arr,arr.length,4);
+        int[] a = {1,2,3};
+        int[] b = {1,2,1};
+        int res = question_26_optimise(a,b,3);
         System.out.println(res);
 //        System.out.println(res);
     }
@@ -395,12 +397,26 @@ public class TwoPointers {
             for(int j=i;j<n;j++){
                 if(arr[j] == g) count++;
 
-                if(g<=k){
+                if(count<=k){
                     maxLength = Math.max(maxLength,j-i+1);
                 }
             }
         }
         return maxLength;
 
+    }
+    public static int question_26_optimise(int[] a,int[] b,int n){
+        int i = 0;
+        int j = 0;
+        int count = 0;
+
+        while(i<n && j<n){
+            if(a[i]>b[j]){
+                count++;
+                j++;
+            }
+            i++;
+        }
+        return count;
     }
 }
