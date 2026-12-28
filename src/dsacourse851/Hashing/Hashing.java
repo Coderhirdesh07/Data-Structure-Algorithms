@@ -823,6 +823,74 @@ public class Hashing {
         return maxi;
     }
 
+
+    // nutanix oa
+    public static int question_46_brute(int[] a,int[] b,int[] c,int[] d,int[] e,int n){
+        int count = 0;
+        for(int i=0;i<n;i++){
+            for(int j=0;j<n;j++){
+                for(int k=0;k<n;k++){
+                    for(int l=0;l<n;l++){
+                        for(int m=0;m<n;m++){
+                            int sum = a[i] + b[j] + c[k] + d[l] + e[m];
+                            if(sum ==0){
+                                count++;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        return count;
+    }
+
+    public static int question_46_optimise_1(int[] a,int[] b,int[] c,int[] d,int[] e,int n){
+        int count = 0;
+        HashMap<Integer,Integer> m1 = new HashMap<>();
+
+        for(int x:e){
+            m1.put(x,m1.getOrDefault(x,0)+1);
+        }
+
+        for(int i=0;i<n;i++){
+            for(int j=0;j<n;j++){
+                for(int k=0;k<n;k++){
+                    for(int l=0;l<n;l++){
+                        int sum = a[i] + b[j] + c[k] + d[l];
+                        if(m1.containsKey(-1*sum)){
+                            count+=m1.get(-1*sum);
+                        }
+                    }
+                }
+            }
+        }
+        return count;
+    }
+
+    public static int question_46_optimise_2(int[] a,int[] b,int[] c,int[] d,int[] e,int n){
+        int count = 0;
+        HashMap<Integer,Integer> m1 = new HashMap<>();
+
+        for(int x:e){
+            m1.put(x,m1.getOrDefault(x,0)+1);
+        }
+
+        for(int i=0;i<n;i++){
+            for(int j=0;j<n;j++){
+                for(int k=0;k<n;k++){
+                    for(int l=0;l<n;l++){
+                        int sum = a[i] + b[j] + c[k] + d[l];
+                        if(m1.containsKey(-1*sum)){
+                            count+=m1.get(-1*sum);
+                        }
+                    }
+                }
+            }
+        }
+        return count;
+    }
+
+
     // [5 6 7 8 10 4 3 2 1] K = 8
     public static int question_50_brute(int[] arr,int n,int k){
         int minLength = Integer.MAX_VALUE;
@@ -854,7 +922,5 @@ public class Hashing {
 
         return minLength;
     }
-
-
 
 }
