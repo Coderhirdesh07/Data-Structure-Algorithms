@@ -11,6 +11,7 @@ public class Hashing {
 //        int[] queries = new int[q];
 //        int[] arr = new int[n];
         int[] input = {-5,10,-2};
+        int[] a = {5,6,7,8,10,4,3,2,1};
 
 //        for(int i=0;i<q;i++){
 //            queries[i] = sc.nextInt();
@@ -18,9 +19,10 @@ public class Hashing {
 //        for(int i=0;i<n;i++){
 //            arr[i] = sc.nextInt();
 //        }
-        int ans =  question_45_optimise(input,input.length,0);
+        int ans =  question_50_optimise(a,a.length,8);
         System.out.println(ans);
     }
+
     public static void question_1_brute(int[] arr,int[] queries,int n,int m){
 
         for(int i=0;i<m;i++){
@@ -33,6 +35,7 @@ public class Hashing {
             System.out.println(count);
         }
     }
+
     public static void question_1_optimise(int[] arr,int[] queries,int n,int m){
         int[] freq = new int[50];
         for(int i=0;i<n;i++){
@@ -280,6 +283,7 @@ public class Hashing {
         }
         return count;
     }
+
     public static int question_10_brute(int[] arr,int n,int d){
         int count = 0;
         for(int i=0;i<n;i++){
@@ -294,6 +298,7 @@ public class Hashing {
         }
         return count;
     }
+
     public static int question_10_optimise(int[] arr,int n,int d){
         return 0;
     }
@@ -817,4 +822,39 @@ public class Hashing {
 
         return maxi;
     }
+
+    // [5 6 7 8 10 4 3 2 1] K = 8
+    public static int question_50_brute(int[] arr,int n,int k){
+        int minLength = Integer.MAX_VALUE;
+        for(int i=0;i<n;i++){
+            for(int j=i;j<n;j++){
+                int sum = arr[i] + arr[j];
+                if(sum==k){
+                    int len = j-i+1;
+                    if(len>=2) minLength = Math.min(minLength,len);
+                }
+            }
+        }
+        return minLength;
+    }
+
+    public static int question_50_optimise(int[] arr,int n,int k){
+        HashMap<Integer,Integer> m1 = new HashMap<>();
+
+        int minLength = Integer.MAX_VALUE;
+
+        for(int j=0;j<n;j++){
+            int diff = k - arr[j];
+            if(m1.containsKey(diff)){
+                int ind = m1.get(diff);
+                if(j-ind+1>=2) minLength = Math.min(minLength,j-ind+1);
+            }
+            m1.put(arr[j],j);
+        }
+
+        return minLength;
+    }
+
+
+
 }
