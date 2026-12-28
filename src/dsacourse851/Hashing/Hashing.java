@@ -891,6 +891,35 @@ public class Hashing {
     }
 
 
+    public static int question_48_brute(int[] arr,int n){
+        int count = 0;
+        for(int i=0;i<n;i++){
+            for(int j=i+1;j<n;j++){
+                for(int k=j+1;k<n;k++){
+                    if(arr[i]<arr[j] && arr[k]>arr[j]){
+                        count++;
+                    }
+                }
+            }
+        }
+        return count;
+    }
+
+//    public static int question_48_optimise(int[] arr,int n){
+//        int count = 0;
+//        for(int i=0;i<n;i++){
+//            for(int j=i+1;j<n;j++){
+//                for(int k=j+1;k<n;k++){
+//                    if(arr[i]<arr[j] && arr[k]>arr[j]){
+//                        count++;
+//                    }
+//                }
+//            }
+//        }
+//        return count;
+//    }
+
+
     // [5 6 7 8 10 4 3 2 1] K = 8
     public static int question_50_brute(int[] arr,int n,int k){
         int minLength = Integer.MAX_VALUE;
