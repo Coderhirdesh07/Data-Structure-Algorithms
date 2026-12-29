@@ -12,6 +12,7 @@ public class Hashing {
 //        int[] arr = new int[n];
         int[] input = {-5,10,-2};
         int[] a = {5,6,7,8,10,4,3,2,1};
+        int[] b = {1,5,8,1,4,1,8};
 
 //        for(int i=0;i<q;i++){
 //            queries[i] = sc.nextInt();
@@ -19,7 +20,7 @@ public class Hashing {
 //        for(int i=0;i<n;i++){
 //            arr[i] = sc.nextInt();
 //        }
-        int ans =  question_50_optimise(a,a.length,8);
+        int ans =  question_51_brute(b,3,2);
         System.out.println(ans);
     }
 
@@ -950,6 +951,27 @@ public class Hashing {
         }
 
         return minLength;
+    }
+
+    public static int question_51_brute(int[] arr,int x,int y){
+       int n = arr.length;
+       // 0  1 2 3 4 5 6
+      //  1  5 8 1 4 5 8
+       int min = Integer.MAX_VALUE;
+       for(int i=0;i<n;i++){
+           int j = i;
+           int element = 0;
+           int sum = 0;
+           while(j<n-y){
+               sum+=arr[j];
+               j=j+y;
+               element++;
+               if(element == x){
+                   min = Math.min(sum,min);
+               }
+           }
+       }
+       return min;
     }
 
 }
