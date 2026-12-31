@@ -1,6 +1,7 @@
 package dsacourse851;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.LinkedList;
 import java.util.Queue;
 
@@ -64,11 +65,14 @@ public class Graph {
 
     }
 
-    public static int question_7(int pods,int n,int[][] connections,int q,int[] queries){
+
+    // TODO test it
+    public static int[] question_7(int pods,int n,int[][] connections,int q,int[][] queries){
         ArrayList<ArrayList<Integer>> list = new ArrayList<>();
         for(int i=1;i<=pods;i++){
             list.add(new ArrayList<>());
         }
+        int[] res = new int[2];
         boolean[] vis = new boolean[pods+1];
         for(int i=0;i<n;i++){
             int u = connections[i][0];
@@ -76,7 +80,40 @@ public class Graph {
             list.get(u).add(v);
             list.get(v).add(u);
         }
-        return 0;
+        int[] active = new int[pods+1];
+        Arrays.fill(active,0);
+        // 0 for active  -1 for inactive
+        for(int i=0;i<q;i++){
+            int id = queries[i][0];
+            int pd = queries[i][1];
+            if(id==2){
+                active[pd] = -1;
+            }
+            else{
+                int ans = helper_question_7(pd,list,active);
+                res[0] = id;
+                res[1] = ans;
+            }
+        }
+        return res;
+    }
+    public static int helper_question_7(int node,ArrayList<ArrayList<Integer>> list,int[] active){
+        int min = Integer.MAX_VALUE;
+        Queue<Integer> q1 = new LinkedList<>();
+        q1.add(node);
 
+
+        while(!q1.isEmpty()){
+            int pt = q1.peek();
+            q1.remove();
+            for(int it:list.get(pt)){
+                if(active[it]!=-1){
+                    min = Math.min(min,it);
+                    q1.add(it);
+                }
+            }
+        }
+        if(min==Integer.MAX_VALUE) return -1;
+        return min;
     }
 }
