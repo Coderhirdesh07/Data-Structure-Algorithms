@@ -27,10 +27,10 @@ public class BitManipulation {
         return result;
     }
 
-    public static boolean question_2(int[] nums) {
+    public static boolean question_2(int[] arr) {
         int count = 0;
 
-        for(int x:nums){
+        for(int x:arr){
             if((x&1)==0){
                 count++;
             }
@@ -38,4 +38,91 @@ public class BitManipulation {
         if(count>=2) return true;
         return false;
     }
+
+    public static int question_3(int num1, int num2) {
+        int count = 0;
+
+        for(int i=0;i<30;i++){
+            int res = ((num2>>i) & 1);
+            if(res==1) count++;
+        }
+
+        int x = 0;
+        for(int i=30;i>=0;i--){
+            int val = ((num1>>i) & 1);
+            if(val==1){
+                x = x | 1<<i;
+                count--;
+                if(count==0) break;
+            }
+        }
+        if(count == 0){
+            return x;
+        }
+        for(int i=0;i<30;i++){
+            int r = ((num1>>i)&1);
+            if(r==0 && count>0){
+                x = x | 1<<i;
+                count--;
+            }
+        }
+        return x;
+    }
+
+    //
+    public static int question_4_part_1_brute(int[] arr,int x){
+        int count = 0;
+        int n = arr.length;
+        for(int i=0;i<n;i++){
+            for(int j=i+1;j<n;j++){
+                int val = arr[i] ^ arr[j];
+                if(val == x) count++;
+            }
+        }
+        return count;
+    }
+
+    public static int question_4_part_2_brute(int[] arr,int x){
+        int count = 0;
+        int n = arr.length;
+        for(int i=0;i<n;i++){
+            for(int j=i+1;j<n;j++){
+                int val = arr[i] | arr[j];
+                if(val == x) count++;
+            }
+        }
+        return count;
+    }
+
+
+
+    public static long question_5(int[] arr) {
+        // code here
+        long answer = 0;
+        int n = arr.length;
+
+        for(int i=0;i<n;i++){
+            for(int j=i+1;j<n;j++){
+                answer += arr[i]&arr[j];
+            }
+        }
+        return answer;
+
+    }
+
+    public static int question_9(int[] arr){
+        int n = arr.length;
+        int count = 0;
+        for(int i=0;i<n;i++){
+            for(int j=i+1;j<n;j++){
+                int res = arr[i]^arr[j];
+                int val = arr[i]&arr[j];
+                if(res>val){
+                    count++;
+                }
+            }
+        }
+        return count;
+    }
+
 }
